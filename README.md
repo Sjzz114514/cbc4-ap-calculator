@@ -2,7 +2,7 @@
 
 Open-source research prototype, locked model parameters, and Python replay module accompanying the multicohort study:
 
-> **A Minimal First-24-Hour Complete Blood Count Panel to Augment Clinical Severity Scores in Acute Pancreatitis: Multicohort Development, External Validation, and Local Updating**
+> **A Minimal First-24-Hour Complete Blood Count Panel to Augment Clinical Severity Scores in Acute Pancreatitis: Development, Multicohort External Validation, and Local Updating**
 
 ## Research Use Notice
 

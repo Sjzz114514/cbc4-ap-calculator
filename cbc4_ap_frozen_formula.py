@@ -393,14 +393,21 @@ def predict_cbc4(
     rbc: float | None,
     plt: float | None,
     rdw: float | None,
-    endpoint: str = "death28_allcause",
+    endpoint: str = "adverse14",
     local_b0: float = 0.0,
     local_b1: float = 1.0,
 ) -> dict:
-    """Compute frozen MIMIC-IV linear predictor and (optionally locally recalibrated) risk.
+    """Compute frozen MIMIC-IV analytical linear predictor and (optionally recalibrated) risk.
 
     Units:
         wbc: x10^9/L   | rbc: x10^12/L   | plt: x10^9/L   | rdw: %
+
+    Note:
+        Evaluates the exact analytical frozen linear predictor directly (equivalent to
+        probability-clipped logit back-transformation across clinical input ranges).
+        The companion browser UI restricts optional local (b0, b1) updating to the
+        externally audited primary 'adverse14' endpoint; this helper accepts optional
+        (local_b0, local_b1) overrides across endpoints for research sensitivity replay.
     """
     spec = FROZEN_FORMULAS[endpoint]
     raw_in = {"WBC": wbc, "RBC": rbc, "PLT": plt, "RDW": rdw}
