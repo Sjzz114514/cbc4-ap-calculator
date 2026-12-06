@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CBC4 Frozen Equation Research Reproduction Tool (Adult Acute Pancreatitis)</title>
+<style>
+  :root { --teal:#006D77; --ink:#1E293B; --muted:#64748B; --bg:#F8FAFC; --card:#FFFFFF; --border:#E2E8F0; --warn:#B45309; --warnbg:#FFFBEB; --err:#B91C1C; }
+  * { box-sizing:border-box; font-family: Arial, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  body { margin:0; padding:28px 16px; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:900px; margin:0 auto; }
+  .banner { background:var(--warnbg); border:1px solid #FDE68A; border-left:4px solid var(--warn); padding:12px 16px; border-radius:6px; font-size:12.8px; line-height:1.5; margin-bottom:18px; color:#78350F; }
+  h1 { font-size:20px; margin:0 0 6px; color:var(--ink); }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  .grid { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; }
+  @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:18px 20px; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+  .card h2 { font-size:14px; margin:0 0 12px; color:var(--teal); text-transform:uppercase; letter-spacing:.03em; }
+  .field { margin-bottom:11px; }
+  label { display:flex; justify-content:space-between; font-size:12.8px; font-weight:600; margin-bottom:4px; }
+  label span { font-weight:400; color:var(--muted); }
+  input[type=number] { width:100%; padding:8px 10px; border:1px solid #CBD5E1; border-radius:5px; font-size:14px; }
+  input[type=number]:focus { outline:none; border-color:var(--teal); box-shadow:0 0 0 2px rgba(0,109,119,.15); }
+  details { margin-top:12px; border-top:1px solid var(--border); padding-top:10px; }
+  summary { cursor:pointer; font-size:12.8px; font-weight:600; color:var(--teal); }
+  .recal-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .note-sm { font-size:11.8px; color:var(--muted); margin:6px 0 0; line-height:1.45; }
+  .impute-note { font-size:12px; color:var(--warn); background:#FEF3C7; padding:8px 10px; border-radius:5px; margin-bottom:10px; display:none; }
+  .res-item { border-bottom:1px solid var(--border); padding:11px 0; }
+  .res-item:last-child { border-bottom:none; padding-bottom:0; }
+  .res-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .res-title { font-size:13.8px; font-weight:600; }
+  .res-val { font-size:19px; font-weight:700; color:var(--teal); }
+  .bar-bg { height:6px; background:#E2E8F0; border-radius:4px; margin:5px 0 4px; overflow:hidden; }
+  .bar-fg { height:100%; background:var(--teal); border-radius:4px; transition:width .2s ease; }
+  .meta { font-size:11.8px; color:var(--muted); line-height:1.45; }
+  .lp-line { font-size:11.8px; color:#334155; font-family:monospace; margin-top:2px; }
+  .presets { display:flex; gap:7px; flex-wrap:wrap; margin-top:10px; }
+  button { background:#F1F5F9; border:1px solid #CBD5E1; color:var(--ink); padding:6px 10px; border-radius:5px; font-size:11.8px; cursor:pointer; }
+  button:hover { background:#E2E8F0; }
+  .foot { margin-top:16px; font-size:11.8px; color:var(--muted); line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Frozen CBC4 Equation Research Reproduction Tool (Adult Acute Pancreatitis)</h1>
+  <p class="sub">Standalone MIMIC-IV full-development CBC4 equations (WBC, RBC, Platelets, RDW-CV) for adults alive and inpatient at hospital H24 with an early CBC anchor. Does NOT reproduce joint BISAP+CBC4 or SIRS+CBC4 models.</p>
+  <div class="banner">
+    <strong>Research Reproduction Only — Not for Clinical Decision Making:</strong> Frozen MIMIC-IV probabilities show calibration drift in external cohorts and must NOT be used for direct patient care, admission/ICU triage, or discharge decisions. First-24-hour measurements represent the earliest eligible value per analyte (not necessarily from the same blood draw). User-supplied local recalibration (<code>b₀, b₁</code>) applies exclusively to the D14 endpoint where external updating was evaluated.
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>First-24-Hour CBC4 Inputs</h2>
+      <div class="field"><label>WBC <span>×10⁹/L (training median 9.0)</span></label><input id="wbc" type="number" step="0.1" value="9.0" oninput="calc()" /></div>
+      <div class="field"><label>RBC <span>×10¹²/L (training median 3.90)</span></label><input id="rbc" type="number" step="0.01" value="3.90" oninput="calc()" /></div>
+      <div class="field"><label>Platelets <span>×10⁹/L (training median 209)</span></label><input id="plt" type="number" step="1" value="209" oninput="calc()" /></div>
+      <div class="field"><label>RDW-CV <span>% (training median 14.0)</span></label><input id="rdw" type="number" step="0.1" value="14.0" oninput="calc()" /></div>
+      <div class="presets">
+        <button onclick="setPreset(9.0,3.90,209,14.0)">Synthetic A: MIMIC medians</button>
+        <button onclick="setPreset(13.0,3.60,180,15.5)">Synthetic B: Mild elevation</button>
+        <button onclick="setPreset(16.0,3.10,130,18.0)">Synthetic C: Marked abnormality</button>
+      </div>
+      <details>
+        <summary>Optional User-Supplied Local Recalibration (D14 Only)</summary>
+        <p class="note-sm">Applies <code>LP_updated = b₀ + b₁ × LP_frozen</code> exclusively to D14 adverse hospital course. Parameters must be fitted locally by the user; defaults (0, 1) show frozen MIMIC-IV outputs.</p>
+        <div class="recal-row">
+          <div class="field"><label>D14 Intercept b₀ <span>default 0.00</span></label><input id="b0" type="number" step="0.05" value="0.00" oninput="calc()" /></div>
+          <div class="field"><label>D14 Slope b₁ <span>default 1.00</span></label><input id="b1" type="number" step="0.05" value="1.00" oninput="calc()" /></div>
+        </div>
+      </details>
+    </div>
+    <div class="card">
+      <h2>Standalone CBC4 Equation Outputs</h2>
+      <div id="imputeBox" class="impute-note"></div>
+      <div id="results"></div>
+    </div>
+  </div>
+  <div class="foot">
+    <strong>Locked Equations:</strong> <code>W62_adverse14_CBC4</code>, <code>W62_death28_allcause_CBC4</code>, <code>W62_hospital_death_CBC4</code> (3-knot RCS ridge logistic), and <code>W62_Ob_composite2_CBC4</code> (linear ridge logistic; spline curves in Figure 4 are sensitivity analyses). Validated only in adult AP-coded admissions surviving inpatient to H24 with an early CBC anchor (and baseline-free H24 at-risk sets for new-onset organ support/AKI ≥2).
+  </div>
+</div>
+<script>
+const FORMULAS = {"adverse14": {"model_key": "W62_adverse14_CBC4", "endpoint": "adverse14", "template": "RCS", "n_train": 4187, "event_train": 823, "intercept": -1.639441313878357, "raw_fields": {"WBC": {"unit": "10^9/L", "median": 9.0, "knots": [4.6, 9.0, 18.2]}, "RBC": {"unit": "10^12/L", "median": 3.89, "knots": [2.99, 3.89, 4.73]}, "PLT": {"unit": "10^9/L", "median": 209.0, "knots": [108.0, 209.0, 358.0]}, "RDW": {"unit": "%", "median": 14.0, "knots": [12.6, 14.0, 17.2]}}, "terms": [{"term": "WBC", "center": 10.434845951755433, "scale": 6.241060020770588, "beta": 1.2241873904120364}, {"term": "RBC", "center": 3.8808645808454743, "scale": 0.7028699687923607, "beta": -0.7423202454993181}, {"term": "PLT", "center": 226.0026271793647, "scale": 113.14444478621414, "beta": -0.8921120370902728}, {"term": "RDW", "center": 14.504227370432291, "scale": 2.0732476134022177, "beta": 0.7306747025098635}, {"term": "WBC_RCS", "center": 2.3686231958690005, "scale": 4.531212725234322, "beta": -0.6757851267814736}, {"term": "RBC_RCS", "center": 0.49044097916937973, "scale": 0.6275501701581868, "beta": 0.5614829764213989}, {"term": "PLT_RCS", "center": 56.42934921168269, "scale": 98.23984050312589, "beta": 0.7658643963173861}, {"term": "RDW_RCS", "center": 0.7327550925303049, "scale": 1.4024750099379037, "beta": -0.3632422916548067}]}, "death28_allcause": {"model_key": "W62_death28_allcause_CBC4", "endpoint": "death28_allcause", "template": "RCS", "n_train": 4256, "event_train": 180, "intercept": -3.876652990443233, "raw_fields": {"WBC": {"unit": "10^9/L", "median": 9.0, "knots": [4.6, 9.0, 18.180000000000017]}, "RBC": {"unit": "10^12/L", "median": 3.9, "knots": [2.99, 3.9, 4.73]}, "PLT": {"unit": "10^9/L", "median": 209.0, "knots": [108.0, 209.0, 358.0]}, "RDW": {"unit": "%", "median": 14.0, "knots": [12.6, 14.0, 17.2]}}, "terms": [{"term": "WBC", "center": 10.418209586466165, "scale": 6.213754653058354, "beta": 1.668203152269694}, {"term": "RBC", "center": 3.884936560150376, "scale": 0.7026328344951749, "beta": -0.496528513940142}, {"term": "PLT", "center": 226.06156015037595, "scale": 113.01651256610037, "beta": -1.1056677399651234}, {"term": "RDW", "center": 14.494149436090225, "scale": 2.0709867159566366, "beta": 1.8531648758903714}, {"term": "WBC_RCS", "center": 2.356621329169182, "scale": 4.517453285562535, "beta": -1.0639969071598308}, {"term": "RBC_RCS", "center": 0.49636631757570926, "scale": 0.6337630915155398, "beta": 0.44390714663948105}, {"term": "PLT_RCS", "center": 56.43354474256951, "scale": 98.08486579538638, "beta": 0.8628882510996829}, {"term": "RDW_RCS", "center": 0.7288039834733487, "scale": 1.3977205487580435, "beta": -1.1530121533863353}]}, "hospital_death": {"model_key": "W62_hospital_death_CBC4", "endpoint": "hospital_death", "template": "RCS", "n_train": 4256, "event_train": 183, "intercept": -3.7258136518305096, "raw_fields": {"WBC": {"unit": "10^9/L", "median": 9.0, "knots": [4.6, 9.0, 18.180000000000017]}, "RBC": {"unit": "10^12/L", "median": 3.9, "knots": [2.99, 3.9, 4.73]}, "PLT": {"unit": "10^9/L", "median": 209.0, "knots": [108.0, 209.0, 358.0]}, "RDW": {"unit": "%", "median": 14.0, "knots": [12.6, 14.0, 17.2]}}, "terms": [{"term": "WBC", "center": 10.418209586466165, "scale": 6.213754653058354, "beta": 1.0873207474308144}, {"term": "RBC", "center": 3.884936560150376, "scale": 0.7026328344951749, "beta": -0.5401091531150795}, {"term": "PLT", "center": 226.06156015037595, "scale": 113.01651256610037, "beta": -0.9339368362658639}, {"term": "RDW", "center": 14.494149436090225, "scale": 2.0709867159566366, "beta": 1.4418606616364105}, {"term": "WBC_RCS", "center": 2.356621329169182, "scale": 4.517453285562535, "beta": -0.5748918885925756}, {"term": "RBC_RCS", "center": 0.49636631757570926, "scale": 0.6337630915155398, "beta": 0.47751483101261716}, {"term": "PLT_RCS", "center": 56.43354474256951, "scale": 98.08486579538638, "beta": 0.7312251674964578}, {"term": "RDW_RCS", "center": 0.7288039834733487, "scale": 1.3977205487580435, "beta": -0.7996734010572958}]}, "Ob_composite2": {"model_key": "W62_Ob_composite2_CBC4", "endpoint": "Ob_composite2", "template": "linear", "n_train": 3580, "event_train": 144, "intercept": -3.3405459466223446, "raw_fields": {"WBC": {"unit": "10^9/L", "median": 8.7, "knots": [4.5, 8.7, 17.0]}, "RBC": {"unit": "10^12/L", "median": 3.93, "knots": [3.0840000000000005, 3.93, 4.72]}, "PLT": {"unit": "10^9/L", "median": 215.0, "knots": [113.0, 215.0, 359.0]}, "RDW": {"unit": "%", "median": 13.8, "knots": [12.5, 13.8, 16.9]}}, "terms": [{"term": "WBC", "center": 9.896983240223463, "scale": 5.579344072974466, "beta": 0.37053116336557407}, {"term": "RBC", "center": 3.9256871508379887, "scale": 0.6641618420270253, "beta": -0.1941517892380723}, {"term": "PLT", "center": 230.75111731843575, "scale": 111.07740675784473, "beta": -0.023303679769476532}, {"term": "RDW", "center": 14.324078212290503, "scale": 1.9112153887093055, "beta": 0.3270919152481171}]}};
+const LABELS = {
+  adverse14: ["D14 Adverse Hospital Course", "H24 landmark to hospital H336 (death, acute transfer, or continuing stay; ~85% continuing stay in MIMIC-IV)."],
+  death28_allcause: ["28-Day All-Cause Mortality", "H24 landmark to hospital H672 (all-cause mortality)."],
+  hospital_death: ["In-Hospital Mortality", "H24 landmark through index hospital discharge."],
+  Ob_composite2: ["New-Onset Organ Support or AKI ≥2 (Linear)", "H24–H168 among admissions baseline-free of all 3 components at H24 (AKI by creatinine/RRT)."]
+};
+function rcs3(x, a, b, c) {
+  const da = Math.max(x - a, 0), db = Math.max(x - b, 0), dc = Math.max(x - c, 0);
+  return (da**3 - ((c - a)/(c - b))*(db**3) + ((b - a)/(c - b))*(dc**3)) / ((c - a)**2);
+}
+function expit(z) { return 1 / (1 + Math.exp(-Math.max(-25, Math.min(25, z)))); }
+function setPreset(w, r, p, d) {
+  document.getElementById("wbc").value = w;
+  document.getElementById("rbc").value = r;
+  document.getElementById("plt").value = p;
+  document.getElementById("rdw").value = d;
+  calc();
+}
+function calc() {
+  const raw = {
+    WBC: parseFloat(document.getElementById("wbc").value),
+    RBC: parseFloat(document.getElementById("rbc").value),
+    PLT: parseFloat(document.getElementById("plt").value),
+    RDW: parseFloat(document.getElementById("rdw").value)
+  };
+  const missing = Object.entries(raw).filter(([k, v]) => !Number.isFinite(v)).map(([k]) => k);
+  const impBox = document.getElementById("imputeBox");
+  if (missing.length === 4) {
+    impBox.style.display = "block";
+    impBox.textContent = "All four CBC inputs are blank. Eligibility requires an early CBC anchor; showing training-median imputed baseline only.";
+  } else if (missing.length > 0) {
+    impBox.style.display = "block";
+    impBox.textContent = "Missing input(s) imputed using MIMIC-IV training medians: " + missing.join(", ") + ".";
+  } else {
+    impBox.style.display = "none";
+  }
+
+  const b0 = parseFloat(document.getElementById("b0").value) || 0.0;
+  const b1Raw = parseFloat(document.getElementById("b1").value);
+  const b1 = Number.isFinite(b1Raw) ? b1Raw : 1.0;
+  const d14RecalActive = (Math.abs(b0) > 1e-9 || Math.abs(b1 - 1.0) > 1e-9);
+
+  let html = "";
+  for (const ep of ["adverse14", "death28_allcause", "hospital_death", "Ob_composite2"]) {
+    const spec = FORMULAS[ep];
+    const vals = {};
+    for (const [k, meta] of Object.entries(spec.raw_fields)) {
+      const x = Number.isFinite(raw[k]) ? raw[k] : meta.median;
+      vals[k] = x;
+      if (spec.template === "RCS" && meta.knots) {
+        vals[k + "_RCS"] = rcs3(x, meta.knots[0], meta.knots[1], meta.knots[2]);
+      }
+    }
+    let lpFrozen = spec.intercept;
+    for (const t of spec.terms) {
+      lpFrozen += t.beta * ((vals[t.term] - t.center) / t.scale);
+    }
+    const pFrozen = expit(lpFrozen);
+    const useRecal = (ep === "adverse14" && d14RecalActive);
+    const lpUpd = useRecal ? (b0 + b1 * lpFrozen) : lpFrozen;
+    const pShow = useRecal ? expit(lpUpd) : pFrozen;
+    const [title, desc] = LABELS[ep];
+    const lpText = useRecal
+      ? `Frozen LP = ${lpFrozen >= 0 ? "+" : ""}${lpFrozen.toFixed(3)} (Frozen ${(pFrozen*100).toFixed(1)}%) | Updated LP = ${lpUpd >= 0 ? "+" : ""}${lpUpd.toFixed(3)}`
+      : `Frozen MIMIC-IV LP = ${lpFrozen >= 0 ? "+" : ""}${lpFrozen.toFixed(3)} (uncalibrated for external sites)`;
+    html += `<div class="res-item">
+      <div class="res-head"><span class="res-title">${title}</span><span class="res-val">${(pShow*100).toFixed(1)}%</span></div>
+      <div class="bar-bg"><div class="bar-fg" style="width:${Math.min(100, pShow*100)}%"></div></div>
+      <div class="meta">${desc}</div>
+      <div class="lp-line">${lpText}</div>
+    </div>`;
+  }
+  document.getElementById("results").innerHTML = html;
+}
+calc();
+</script>
+</body>
+</html>
