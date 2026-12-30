@@ -45,7 +45,7 @@
 <body>
 <div class="wrap">
   <h1>First-24-Hour CBC4 Research Calculator (Adult Acute Pancreatitis)</h1>
-  <p class="sub">MIMIC-IV full-development standalone CBC4 and joint Score + CBC4 equations (WBC, RBC, Platelets, RDW-CV) for adults alive and inpatient at hospital hour 24 with an early CBC anchor.</p>
+  <p class="sub">MIMIC-IV full-development standalone CBC4 and joint Score + CBC4 equations (WBC, RBC, Platelets, RDW-CV) for adults alive and hospitalized at 24 hours with a qualifying first-24-hour CBC.</p>
   <div class="banner">
     <strong>Research Reproduction Only — Not for Clinical Decision Making:</strong> Unupdated MIMIC-IV probabilities exhibit calibration drift in external cohorts and must NOT be used for direct patient care, triage, or discharge decisions. First-24-hour measurements represent the earliest eligible value per analyte. User-supplied local recalibration (<code>b₀, b₁</code>) applies exclusively to the day-14 adverse course endpoint.
   </div>
@@ -67,7 +67,7 @@
         <input id="scoreVal" type="number" step="1" min="0" max="5" value="1" oninput="calc()" />
       </div>
       <div class="field"><label>WBC <span>×10⁹/L (cohort median 9.0)</span></label><input id="wbc" type="number" step="0.1" min="0" max="300" value="9.0" oninput="calc()" /></div>
-      <div class="field"><label>RBC <span>×10¹²/L (cohort median 3.90)</span></label><input id="rbc" type="number" step="0.01" min="0.1" max="10" value="3.90" oninput="calc()" /></div>
+      <div class="field"><label>RBC <span>×10¹²/L (cohort median 3.90)</span></label><input id="rbc" type="number" step="0.01" min="0.01" max="10" value="3.90" oninput="calc()" /></div>
       <div class="field"><label>Platelets <span>×10⁹/L (cohort median 209)</span></label><input id="plt" type="number" step="1" min="0" max="2500" value="209" oninput="calc()" /></div>
       <div class="field"><label>RDW-CV <span>% (cohort median 14.0)</span></label><input id="rdw" type="number" step="0.1" min="5" max="50" value="14.0" oninput="calc()" /></div>
       <p class="note-sm">Missing CBC values are imputed using each endpoint's MIMIC-IV training median (e.g., D14 RBC 3.89; organ composite 8.7 / 3.93 / 215 / 13.8).</p>
@@ -93,7 +93,7 @@
     </div>
   </div>
   <div class="foot">
-    <strong>Model Specifications:</strong> Day-14 adverse hospital course, 28-day all-cause mortality, and in-hospital mortality use 3-knot restricted cubic spline ridge logistic regression; days 1–7 new-onset organ deterioration composite uses linear ridge logistic regression (adjusted spline curves in Fig. 3A–D are sensitivity analyses). Validated in adult AP admissions surviving inpatient to hour 24 with an early CBC anchor.
+    <strong>Model Specifications:</strong> Day-14 adverse hospital course, 28-day all-cause mortality, and in-hospital mortality use 3-knot restricted cubic spline ridge logistic regression; organ deterioration from 24 hours through day 7 uses linear ridge logistic regression (adjusted spline curves in Fig. 3A–D are sensitivity analyses). Validated in adult AP admissions alive and hospitalized at 24 hours with a qualifying first-24-hour CBC.
   </div>
 </div>
 <script>
@@ -212,7 +212,7 @@ function calc() {
   const missing = Object.entries(raw).filter(([k, v]) => !Number.isFinite(v)).map(([k]) => k);
   if (missing.length === 4) {
     impBox.style.display = "block";
-    impBox.textContent = "All four CBC inputs are blank. Eligibility requires an early CBC anchor; showing endpoint-specific training-median baseline only.";
+    impBox.textContent = "All four CBC inputs are blank. Eligibility requires at least one qualifying first-24-hour CBC measure; showing endpoint-specific training-median baseline only.";
   } else if (missing.length > 0) {
     impBox.style.display = "block";
     impBox.textContent = "Missing input(s) imputed using endpoint-specific MIMIC-IV training medians: " + missing.join(", ") + ".";
