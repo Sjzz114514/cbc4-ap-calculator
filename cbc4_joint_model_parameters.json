@@ -1,0 +1,1911 @@
+{
+  "d14_adverse_course__BISAP5": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "MIMIC-IV dual-clock 5-domain BISAP + CBC4",
+    "intercept": -1.7412295168928313,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.067699642431466,
+        "scale": 1.1138710754469716,
+        "beta": 0.7210236889468675
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.6923274713935647
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.6017748660754393
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.6317091179306666
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.352419262908425
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.3818936897043443
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.4814732399297855
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.6405157037494479
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.05202074284793753
+      }
+    ]
+  },
+  "d14_adverse_course__BISAP5_charttime": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "CareVue charttime-matched 5-domain BISAP + CBC4",
+    "intercept": -1.7440527482111767,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.0896305125148986,
+        "scale": 1.1312337740538192,
+        "beta": 0.7280710517484691
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.6861799855295152
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.6044116477132312
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.6369502778370184
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.3419323652309648
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.3772952080409898
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.48482538148883825
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.6458739085609881
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.04112545318152604
+      }
+    ]
+  },
+  "d14_adverse_course__BISAP4": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "BISAP4",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "4-domain BISAP (eICU/Zigong) + CBC4",
+    "intercept": -1.71792660067082,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP4",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9613825983313469,
+        "scale": 0.9965068884696703,
+        "beta": 0.6325255026817495
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.7703837206729145
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.6261844662370405
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.6550524596255641
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.3962912585366852
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.42479603454015546
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.4902912162206757
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.6565892792638193
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.0941079565835454
+      }
+    ]
+  },
+  "d14_adverse_course__BISAP3": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "BISAP3",
+    "score_valid_range": [
+      0,
+      3
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "3-domain BISAP (NWICU) + CBC4",
+    "intercept": -1.7154016953768685,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP3",
+        "valid_range": [
+          0,
+          3
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.8791418355184744,
+        "scale": 0.8631959506687814,
+        "beta": 0.5877191818046419
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.8318990533073417
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.6633463280773566
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.7075716583838199
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.39732027791485097
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.46750459615816264
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.5232273348778854
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.6931100852433153
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.0931793389850856
+      }
+    ]
+  },
+  "d14_adverse_course__SIRS": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "SIRS",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "4-domain SIRS + CBC4",
+    "intercept": -1.7619668330336682,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9334922526817641,
+        "scale": 1.1963835392312763,
+        "beta": 0.756039771655
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.6910091517546106
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.5996457169502414
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.5696953958131493
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.5894134573503972
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.4650501763721993
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.4262032403433457
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.5336960404853988
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.24889768429598685
+      }
+    ]
+  },
+  "d14_adverse_course__SIRS_RR": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "score_name": "SIRS-RR",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4195,
+    "event_train": 831,
+    "notes": "Respiratory-rate SIRS (NWICU) + CBC4",
+    "intercept": -1.759117593431644,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS-RR",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.2
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.89,
+        "knots": [
+          2.9880000000000004,
+          3.89,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          107.70000000000005,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9275327771156138,
+        "scale": 1.1939427940771532,
+        "beta": 0.7464843785630672
+      },
+      {
+        "term": "WBC",
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 0.7046663714673163
+      },
+      {
+        "term": "RBC",
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.6067320780092288
+      },
+      {
+        "term": "PLT",
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.575089574995324
+      },
+      {
+        "term": "RDW",
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.5896794745488103
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.4755706729748978
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.43230694366733063
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.5380472056107283
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.24869653836544037
+      }
+    ]
+  },
+  "d28_mortality__BISAP5": {
+    "endpoint": "d28_mortality",
+    "endpoint_label": "28-day all-cause mortality",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 180,
+    "notes": "MIMIC-IV dual-clock 5-domain BISAP + CBC4",
+    "intercept": -4.145433353707781,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.0578007518796992,
+        "scale": 1.1121108991595712,
+        "beta": 0.7300990893053553
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.9735253784512811
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.3809100528533938
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.8778403880903776
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 1.3375050439363674
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.584310936858898
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.3594948879304481
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.7348180805027767
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.7276076686571273
+      }
+    ]
+  },
+  "d28_mortality__BISAP5_charttime": {
+    "endpoint": "d28_mortality",
+    "endpoint_label": "28-day all-cause mortality",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 180,
+    "notes": "CareVue charttime-matched 5-domain BISAP + CBC4",
+    "intercept": -4.154430376203451,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.0794172932330828,
+        "scale": 1.1294457847783468,
+        "beta": 0.7412910697986249
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.9716822796655331
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.38871160978745656
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.8784156079414913
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 1.3233614479134934
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.5851720870306168
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.36687460158785334
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.7379677479936962
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.7138438974175467
+      }
+    ]
+  },
+  "d28_mortality__SIRS": {
+    "endpoint": "d28_mortality",
+    "endpoint_label": "28-day all-cause mortality",
+    "score_name": "SIRS",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 180,
+    "notes": "4-domain SIRS + CBC4",
+    "intercept": -3.9899481828328556,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9245770676691729,
+        "scale": 1.1917626539642374,
+        "beta": 0.46215786341931275
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 1.1880215283803093
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4339649548066745
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.9244552640136958
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 1.726907285139886
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.757999312665244
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.3828868045843025
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.7212816171197256
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -1.0689367743846583
+      }
+    ]
+  },
+  "inhospital_mortality__BISAP5": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "MIMIC-IV dual-clock 5-domain BISAP + CBC4",
+    "intercept": -4.01234535540128,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.0578007518796992,
+        "scale": 1.1121108991595712,
+        "beta": 0.7626763146903154
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.3976814106646603
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4033878479029212
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.6784508912439254
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 0.8736303188776497
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.10203844760560687
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.37014559782813233
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5767000829959642
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.3281891975327491
+      }
+    ]
+  },
+  "inhospital_mortality__BISAP5_charttime": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "CareVue charttime-matched 5-domain BISAP + CBC4",
+    "intercept": -4.017392454249839,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 1.0794172932330828,
+        "scale": 1.1294457847783468,
+        "beta": 0.7685398518160286
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.39782576050714213
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4116615399756778
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.6789315455681895
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 0.8668638602447971
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.1040853636952685
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.3778130904135971
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5795572469155671
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.3205158383962738
+      }
+    ]
+  },
+  "inhospital_mortality__BISAP4": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "BISAP4",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "4-domain BISAP (eICU) + CBC4",
+    "intercept": -3.994159406954887,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP4",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9527725563909775,
+        "scale": 0.9947592092358986,
+        "beta": 0.7503069157371794
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.4239943994140935
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.42252614006504624
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.6541739635520138
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 0.867406872371473
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.12041226664816541
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.3787772882110421
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5632563944585389
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.3271637374662658
+      }
+    ]
+  },
+  "inhospital_mortality__BISAP3": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "BISAP3",
+    "score_valid_range": [
+      0,
+      3
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "3-domain BISAP (NWICU) + CBC4",
+    "intercept": -4.011235610352817,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP3",
+        "valid_range": [
+          0,
+          3
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.8714755639097744,
+        "scale": 0.8620411405346651,
+        "beta": 0.7756705504606692
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.4857210936738341
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4959254298150312
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.6932349838138252
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 0.8187018270348722
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.16666113938333652
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.4473193039651416
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5826459852626446
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.2839958749403995
+      }
+    ]
+  },
+  "inhospital_mortality__SIRS": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "SIRS",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "4-domain SIRS + CBC4",
+    "intercept": -3.9202690324305864,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.9245770676691729,
+        "scale": 1.1917626539642374,
+        "beta": 0.5836138093771008
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.5823471579339367
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4579241106463071
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.7156565359866431
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 1.3193622223004877
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.269057916322451
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.39558965497556126
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5560886030550455
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.7192316146115952
+      }
+    ]
+  },
+  "inhospital_mortality__SIRS_RR": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "score_name": "SIRS-RR",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "3-knot RCS ridge logistic",
+    "template": "RCS",
+    "n_train": 4256,
+    "event_train": 183,
+    "notes": "Respiratory-rate SIRS (NWICU) + CBC4",
+    "intercept": -3.9153211451622933,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS-RR",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 9.0,
+        "knots": [
+          4.6,
+          9.0,
+          18.180000000000017
+        ]
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.9,
+        "knots": [
+          2.99,
+          3.9,
+          4.73
+        ]
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 209.0,
+        "knots": [
+          108.0,
+          209.0,
+          358.0
+        ]
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 14.0,
+        "knots": [
+          12.6,
+          14.0,
+          17.2
+        ]
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.918703007518797,
+        "scale": 1.1893037587565503,
+        "beta": 0.5733702039354092
+      },
+      {
+        "term": "WBC",
+        "center": 10.418209586466165,
+        "scale": 6.213754653058354,
+        "beta": 0.5971396159405846
+      },
+      {
+        "term": "RBC",
+        "center": 3.884936560150376,
+        "scale": 0.7026328344951749,
+        "beta": -0.4655952316164907
+      },
+      {
+        "term": "PLT",
+        "center": 226.06156015037595,
+        "scale": 113.01651256610037,
+        "beta": -0.7220069041344886
+      },
+      {
+        "term": "RDW",
+        "center": 14.494149436090225,
+        "scale": 2.0709867159566366,
+        "beta": 1.3213084904443995
+      },
+      {
+        "term": "WBC_RCS",
+        "center": 2.356621329169182,
+        "scale": 4.517453285562535,
+        "beta": -0.28089290820130647
+      },
+      {
+        "term": "RBC_RCS",
+        "center": 0.49636631757570926,
+        "scale": 0.6337630915155398,
+        "beta": 0.4024327805983892
+      },
+      {
+        "term": "PLT_RCS",
+        "center": 56.43354474256951,
+        "scale": 98.08486579538638,
+        "beta": 0.5625741085008911
+      },
+      {
+        "term": "RDW_RCS",
+        "center": 0.7288039834733487,
+        "scale": 1.3977205487580435,
+        "beta": -0.7201321493726226
+      }
+    ]
+  },
+  "organ_deterioration_d1_7__BISAP5": {
+    "endpoint": "organ_deterioration_d1_7",
+    "endpoint_label": "Days 1\u20137 new-onset organ deterioration composite",
+    "score_name": "BISAP5",
+    "score_valid_range": [
+      0,
+      5
+    ],
+    "model_family": "linear ridge logistic",
+    "template": "linear",
+    "n_train": 3580,
+    "event_train": 144,
+    "notes": "MIMIC-IV 5-domain BISAP + linear CBC4",
+    "intercept": -3.4398254295519037,
+    "raw_fields": {
+      "SCORE": {
+        "name": "BISAP5",
+        "valid_range": [
+          0,
+          5
+        ],
+        "median": 1.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 8.7,
+        "knots": null
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.93,
+        "knots": null
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 215.0,
+        "knots": null
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 13.8,
+        "knots": null
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.8385474860335196,
+        "scale": 0.9279460780254046,
+        "beta": 0.3908723680236609
+      },
+      {
+        "term": "WBC",
+        "center": 9.896983240223463,
+        "scale": 5.579344072974466,
+        "beta": 0.29632512201804084
+      },
+      {
+        "term": "RBC",
+        "center": 3.9256871508379887,
+        "scale": 0.6641618420270253,
+        "beta": -0.16758435214985462
+      },
+      {
+        "term": "PLT",
+        "center": 230.75111731843575,
+        "scale": 111.07740675784473,
+        "beta": 0.001103164825991928
+      },
+      {
+        "term": "RDW",
+        "center": 14.324078212290503,
+        "scale": 1.9112153887093055,
+        "beta": 0.2840027188132639
+      }
+    ]
+  },
+  "organ_deterioration_d1_7__SIRS": {
+    "endpoint": "organ_deterioration_d1_7",
+    "endpoint_label": "Days 1\u20137 new-onset organ deterioration composite",
+    "score_name": "SIRS",
+    "score_valid_range": [
+      0,
+      4
+    ],
+    "model_family": "linear ridge logistic",
+    "template": "linear",
+    "n_train": 3580,
+    "event_train": 144,
+    "notes": "MIMIC-IV 4-domain SIRS + linear CBC4",
+    "intercept": -3.4967736102336935,
+    "raw_fields": {
+      "SCORE": {
+        "name": "SIRS",
+        "valid_range": [
+          0,
+          4
+        ],
+        "median": 0.0
+      },
+      "WBC": {
+        "unit": "10^9/L",
+        "median": 8.7,
+        "knots": null
+      },
+      "RBC": {
+        "unit": "10^12/L",
+        "median": 3.93,
+        "knots": null
+      },
+      "PLT": {
+        "unit": "10^9/L",
+        "median": 215.0,
+        "knots": null
+      },
+      "RDW": {
+        "unit": "%",
+        "median": 13.8,
+        "knots": null
+      }
+    },
+    "terms": [
+      {
+        "term": "SCORE",
+        "center": 0.6743016759776537,
+        "scale": 0.9659330965343466,
+        "beta": 0.4699501584696142
+      },
+      {
+        "term": "WBC",
+        "center": 9.896983240223463,
+        "scale": 5.579344072974466,
+        "beta": 0.25623485106570537
+      },
+      {
+        "term": "RBC",
+        "center": 3.9256871508379887,
+        "scale": 0.6641618420270253,
+        "beta": -0.19614998664650468
+      },
+      {
+        "term": "PLT",
+        "center": 230.75111731843575,
+        "scale": 111.07740675784473,
+        "beta": -0.020967534512040524
+      },
+      {
+        "term": "RDW",
+        "center": 14.324078212290503,
+        "scale": 1.9112153887093055,
+        "beta": 0.3011728281738663
+      }
+    ]
+  }
+}

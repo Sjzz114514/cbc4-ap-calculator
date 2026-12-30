@@ -1,41 +1,26 @@
-# CBC4-AP Research Calculator and Frozen Standalone Parameters
+# CBC4-AP Research Calculator and Model Parameters
 
-Open-source research prototype, locked model parameters, and Python replay module accompanying the multicohort study:
+Open-source research calculator, full-development standalone and joint Score + CBC4 parameters, and Python code for calculating predicted risks accompanying the study:
 
-> **A Minimal First-24-Hour Complete Blood Count Panel to Augment Clinical Severity Scores in Acute Pancreatitis: Development, Multicohort External Validation, and Local Updating**
+> **Four Routine Blood Count Measures Improve Prediction of 14-Day Adverse Hospital Course in Acute Pancreatitis Across Five Electronic Health Record Cohorts**
+
+## Live Interactive Research Calculator
+
+- Browser-based calculator: [https://sjzz114514.github.io/cbc4-ap-calculator/](https://sjzz114514.github.io/cbc4-ap-calculator/)
 
 ## Research Use Notice
 
-This repository is provided strictly for **transparent academic reproduction, external benchmarking, and methodological validation**. It is **not** a certified medical device and must **not** be used for clinical diagnosis, triage, or individual treatment decisions without local calibration verification, hospital-specific updating, and prospective clinical evaluation.
+This repository is intended strictly for **academic reproduction, external benchmarking, and methodological research**. It is **not** a certified medical device and must **not** be used for clinical diagnosis, triage, or individual treatment decisions without local calibration verification, site-specific updating, and prospective multicenter evaluation. The calculator outputs continuous linear predictors and risk probabilities only (without conformal prediction sets).
 
 ## Included Files
 
 | File | Description |
 |---|---|
-| `CBC4_AP_Research_Calculator.html` (`index.html`) | Self-contained, zero-dependency browser-based research calculator implementing locked standalone CBC4 equations (WBC, RBC, PLT, RDW-CV) across four clinical horizons, with optional user-supplied site-level two-parameter local logistic updating (`α + β · LP_frozen`) for day-14 adverse hospital course and explicit missing-value median-imputation notices. |
-| `cbc4_ap_frozen_parameters.json` | Exact locked MIMIC-IV full-development standalone CBC4 parameters (training medians, 3-knot restricted cubic spline knots, standardization centers/scales, intercepts, and standardized ridge coefficients). |
-| `cbc4_ap_frozen_formula.py` | Standalone Python replay module reproducing locked R predictions to machine precision (`<10⁻¹⁵` maximum absolute probability discrepancy). |
+| `CBC4_AP_Research_Calculator.html` (`index.html`) | Browser-based research calculator supporting standalone CBC4 and joint Score + CBC4 modes (`BISAP5`, `BISAP4`, `BISAP3`, `SIRS`), optional user-supplied D14 two-parameter local recalibration (`b₀ + b₁ · LP`), median imputation notices, and input range validation. |
+| `cbc4_ap_frozen_parameters.json` | MIMIC-IV full-development standalone CBC4 parameters (3-knot restricted cubic spline ridge logistic models for 14-day adverse course, 28-day mortality, and in-hospital mortality; linear ridge logistic model for new organ deterioration from 24 hours through day 7). |
+| `cbc4_joint_model_parameters.json` | MIMIC-IV full-development joint Score + CBC4 parameters (17 models spanning `BISAP5`, `BISAP4`, `BISAP3`, `SIRS`, and `SIRS-RR` paired with CBC4 across clinical and organ outcomes). |
+| `cbc4_ap_frozen_formula.py` | Python module (`predict_cbc4`, `predict_joint_cbc4`) with median imputation, integer score validation, physiological range checks, and built-in reference verification tests. |
 
-## Quick Start
+## Source Data
 
-### 1. Browser Calculator (Zero Installation)
-Open `CBC4_AP_Research_Calculator.html` directly in any modern browser (Chrome, Edge, Firefox, or Safari), or use the GitHub Pages live viewer if enabled.
-
-### 2. Python Replay
-```python
-from cbc4_ap_frozen_formula import predict_cbc4
-
-result = predict_cbc4(wbc=12.5, rbc=3.6, plt=160.0, rdw=15.2, endpoint="adverse14")
-print(result)
-```
-Supported `endpoint` keys: `"adverse14"`, `"death28_allcause"`, `"hospital_death"`, and `"Ob_composite2"` (days 1–7 new-onset ventilatory support, vasopressor support, or KDIGO AKI stage ≥2). Optional site-level D14 two-parameter updating is supported via `local_b0` and `local_b1`.
-
-## Source Data & Full Analysis Pipeline
-
-All five source databases analyzed in the study (MIMIC-IV v3.1, eICU-CRD v2.0, NWICU v0.1.0, MIMIC-III CareVue v1.4, and Zigong Infection-ICU v1.1) are publicly accessible to credentialed researchers via [PhysioNet](https://physionet.org/) under PhysioNet Credentialed Health Data Use Agreements (version 1.5.0). No patient-level data are stored in this repository.
-
-Full multicohort extraction, model development, external validation, and sensitivity analysis scripts will be archived in this repository upon final publication (and are available to journal editors and peer reviewers upon request during peer review).
-
-## License
-
-Released under the [MIT License](LICENSE).
+All five underlying clinical databases are deidentified public EHR repositories hosted on [PhysioNet](https://physionet.org/) under Credentialed Health Data Use Agreements (v1.5.0): MIMIC-IV v3.1 (doi:10.13026/kpb9-mt58), eICU-CRD v2.0 (doi:10.13026/C2WM1R), NWICU v0.1.0 (doi:10.13026/s84w-1829), MIMIC-III Clinical Database CareVue subset v1.4 (doi:10.13026/8a4q-w170), and the Zigong Fourth People's Hospital ICU database v1.1 (doi:10.13026/xpt9-z726). Only aggregate spline-regression coefficients and population quantile knots are distributed in this repository; no patient-level data are included. Distribution of derived model weights remains subject to PhysioNet derived-model sharing guidance.

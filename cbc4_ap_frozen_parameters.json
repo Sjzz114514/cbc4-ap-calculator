@@ -1,11 +1,13 @@
 {
-  "adverse14": {
-    "model_key": "W62_adverse14_CBC4",
-    "endpoint": "adverse14",
+  "d14_adverse_course": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "legacy_alias": "adverse14",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
-    "n_train": 4187,
-    "event_train": 823,
-    "intercept": -1.639441313878357,
+    "n_train": 4195,
+    "event_train": 831,
+    "intercept": -1.6312265791042821,
     "raw_fields": {
       "WBC": {
         "unit": "10^9/L",
@@ -20,7 +22,7 @@
         "unit": "10^12/L",
         "median": 3.89,
         "knots": [
-          2.99,
+          2.9880000000000004,
           3.89,
           4.73
         ]
@@ -29,7 +31,7 @@
         "unit": "10^9/L",
         "median": 209.0,
         "knots": [
-          108.0,
+          107.70000000000005,
           209.0,
           358.0
         ]
@@ -47,57 +49,59 @@
     "terms": [
       {
         "term": "WBC",
-        "center": 10.434845951755433,
-        "scale": 6.241060020770588,
-        "beta": 1.2241873904120364
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 1.2397826778071832
       },
       {
         "term": "RBC",
-        "center": 3.8808645808454743,
-        "scale": 0.7028699687923607,
-        "beta": -0.7423202454993181
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.739523655677785
       },
       {
         "term": "PLT",
-        "center": 226.0026271793647,
-        "scale": 113.14444478621414,
-        "beta": -0.8921120370902728
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.9038804906660324
       },
       {
         "term": "RDW",
-        "center": 14.504227370432291,
-        "scale": 2.0732476134022177,
-        "beta": 0.7306747025098635
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.7369915237241258
       },
       {
         "term": "WBC_RCS",
-        "center": 2.3686231958690005,
-        "scale": 4.531212725234322,
-        "beta": -0.6757851267814736
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.6895032934860658
       },
       {
         "term": "RBC_RCS",
-        "center": 0.49044097916937973,
-        "scale": 0.6275501701581868,
-        "beta": 0.5614829764213989
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.5639174853474302
       },
       {
         "term": "PLT_RCS",
-        "center": 56.42934921168269,
-        "scale": 98.23984050312589,
-        "beta": 0.7658643963173861
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.7722015532474094
       },
       {
         "term": "RDW_RCS",
-        "center": 0.7327550925303049,
-        "scale": 1.4024750099379037,
-        "beta": -0.3632422916548067
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.36217849945573743
       }
     ]
   },
-  "death28_allcause": {
-    "model_key": "W62_death28_allcause_CBC4",
-    "endpoint": "death28_allcause",
+  "d28_mortality": {
+    "endpoint": "d28_mortality",
+    "endpoint_label": "28-day all-cause mortality",
+    "legacy_alias": "death28_allcause",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
     "n_train": 4256,
     "event_train": 180,
@@ -191,9 +195,11 @@
       }
     ]
   },
-  "hospital_death": {
-    "model_key": "W62_hospital_death_CBC4",
-    "endpoint": "hospital_death",
+  "inhospital_mortality": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "legacy_alias": "hospital_death",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
     "n_train": 4256,
     "event_train": 183,
@@ -287,9 +293,11 @@
       }
     ]
   },
-  "Ob_composite2": {
-    "model_key": "W62_Ob_composite2_CBC4",
-    "endpoint": "Ob_composite2",
+  "organ_deterioration_d1_7": {
+    "endpoint": "organ_deterioration_d1_7",
+    "endpoint_label": "Days 1\u20137 new-onset organ deterioration composite",
+    "legacy_alias": "organ_composite",
+    "model_family": "linear ridge logistic",
     "template": "linear",
     "n_train": 3580,
     "event_train": 144,

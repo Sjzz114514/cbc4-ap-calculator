@@ -1,25 +1,32 @@
-"""Open-Source Research Implementation of Frozen First-24-Hour CBC4 Equations
-for Adult Acute Pancreatitis (MIMIC-IV Full-Development Locked Parameters).
+"""Open-Source Research Implementation of First-24-Hour CBC4 and Joint Score + CBC4 Equations
+for Adult Acute Pancreatitis (MIMIC-IV Full-Development Fixed Parameters).
 
-IMPORTANT DISCLAIMER:
-- For academic reproduction and secondary research ONLY.
-- Completely frozen probabilities do NOT generalize without miscalibration across external
-  hospitals. Before any local hospital evaluation, perform 2-parameter local logistic
-  recalibration: logit(p_local) = b0 + b1 * lp_frozen.
-- Not a regulated medical device or stand-alone clinical decision rule.
+IMPORTANT NOTICE:
+- Provided strictly for academic reproduction, external benchmarking, and methodological research.
+- Unupdated MIMIC-IV probabilities exhibit calibration drift across external hospitals. Before
+  evaluating absolute risk in another hospital, fit 2-parameter local logistic updating:
+      logit(p_local) = b0 + b1 * lp_fixed
+- Not a certified medical device and not intended for standalone clinical decision making.
 """
-import math
-import json
-from pathlib import Path
+from __future__ import annotations
 
-FROZEN_FORMULAS = {
-  "adverse14": {
-    "model_key": "W62_adverse14_CBC4",
-    "endpoint": "adverse14",
+import json
+import math
+from pathlib import Path
+from typing import Any
+
+HERE = Path(__file__).resolve().parent
+
+STANDALONE_PARAMETERS: dict[str, Any] = {
+  "d14_adverse_course": {
+    "endpoint": "d14_adverse_course",
+    "endpoint_label": "Day-14 adverse hospital course",
+    "legacy_alias": "adverse14",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
-    "n_train": 4187,
-    "event_train": 823,
-    "intercept": -1.639441313878357,
+    "n_train": 4195,
+    "event_train": 831,
+    "intercept": -1.6312265791042821,
     "raw_fields": {
       "WBC": {
         "unit": "10^9/L",
@@ -34,7 +41,7 @@ FROZEN_FORMULAS = {
         "unit": "10^12/L",
         "median": 3.89,
         "knots": [
-          2.99,
+          2.9880000000000004,
           3.89,
           4.73
         ]
@@ -43,7 +50,7 @@ FROZEN_FORMULAS = {
         "unit": "10^9/L",
         "median": 209.0,
         "knots": [
-          108.0,
+          107.70000000000005,
           209.0,
           358.0
         ]
@@ -61,57 +68,59 @@ FROZEN_FORMULAS = {
     "terms": [
       {
         "term": "WBC",
-        "center": 10.434845951755433,
-        "scale": 6.241060020770588,
-        "beta": 1.2241873904120364
+        "center": 10.44083432657926,
+        "scale": 6.244693290942292,
+        "beta": 1.2397826778071832
       },
       {
         "term": "RBC",
-        "center": 3.8808645808454743,
-        "scale": 0.7028699687923607,
-        "beta": -0.7423202454993181
+        "center": 3.880972586412396,
+        "scale": 0.7037602107893082,
+        "beta": -0.739523655677785
       },
       {
         "term": "PLT",
-        "center": 226.0026271793647,
-        "scale": 113.14444478621414,
-        "beta": -0.8921120370902728
+        "center": 225.83146603098928,
+        "scale": 113.14186970757484,
+        "beta": -0.9038804906660324
       },
       {
         "term": "RDW",
-        "center": 14.504227370432291,
-        "scale": 2.0732476134022177,
-        "beta": 0.7306747025098635
+        "center": 14.509606674612634,
+        "scale": 2.0769214204331132,
+        "beta": 0.7369915237241258
       },
       {
         "term": "WBC_RCS",
-        "center": 2.3686231958690005,
-        "scale": 4.531212725234322,
-        "beta": -0.6757851267814736
+        "center": 2.3719141756284436,
+        "scale": 4.535910052929413,
+        "beta": -0.6895032934860658
       },
       {
         "term": "RBC_RCS",
-        "center": 0.49044097916937973,
-        "scale": 0.6275501701581868,
-        "beta": 0.5614829764213989
+        "center": 0.49221139854810214,
+        "scale": 0.6288961818866826,
+        "beta": 0.5639174853474302
       },
       {
         "term": "PLT_RCS",
-        "center": 56.42934921168269,
-        "scale": 98.23984050312589,
-        "beta": 0.7658643963173861
+        "center": 56.50788119075966,
+        "scale": 98.37158778907744,
+        "beta": 0.7722015532474094
       },
       {
         "term": "RDW_RCS",
-        "center": 0.7327550925303049,
-        "scale": 1.4024750099379037,
-        "beta": -0.3632422916548067
+        "center": 0.7364586267070127,
+        "scale": 1.4053311081334452,
+        "beta": -0.36217849945573743
       }
     ]
   },
-  "death28_allcause": {
-    "model_key": "W62_death28_allcause_CBC4",
-    "endpoint": "death28_allcause",
+  "d28_mortality": {
+    "endpoint": "d28_mortality",
+    "endpoint_label": "28-day all-cause mortality",
+    "legacy_alias": "death28_allcause",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
     "n_train": 4256,
     "event_train": 180,
@@ -205,9 +214,11 @@ FROZEN_FORMULAS = {
       }
     ]
   },
-  "hospital_death": {
-    "model_key": "W62_hospital_death_CBC4",
-    "endpoint": "hospital_death",
+  "inhospital_mortality": {
+    "endpoint": "inhospital_mortality",
+    "endpoint_label": "In-hospital mortality",
+    "legacy_alias": "hospital_death",
+    "model_family": "3-knot RCS ridge logistic",
     "template": "RCS",
     "n_train": 4256,
     "event_train": 183,
@@ -301,9 +312,11 @@ FROZEN_FORMULAS = {
       }
     ]
   },
-  "Ob_composite2": {
-    "model_key": "W62_Ob_composite2_CBC4",
-    "endpoint": "Ob_composite2",
+  "organ_deterioration_d1_7": {
+    "endpoint": "organ_deterioration_d1_7",
+    "endpoint_label": "Days 1\u20137 new-onset organ deterioration composite",
+    "legacy_alias": "organ_composite",
+    "model_family": "linear ridge logistic",
     "template": "linear",
     "n_train": 3580,
     "event_train": 144,
@@ -375,6 +388,56 @@ FROZEN_FORMULAS = {
   }
 }
 
+ENDPOINT_ALIASES = {
+    "d14_adverse_course": "d14_adverse_course",
+    "adverse14": "d14_adverse_course",
+    "d28_mortality": "d28_mortality",
+    "death28_allcause": "d28_mortality",
+    "inhospital_mortality": "inhospital_mortality",
+    "hospital_death": "inhospital_mortality",
+    "organ_deterioration_d1_7": "organ_deterioration_d1_7",
+    "organ_composite": "organ_deterioration_d1_7",
+}
+
+# Broad physiological plausibility limits (prevents silent calculation on negative/unit-mismatched inputs)
+VALID_BOUNDS = {
+    "WBC": (0.0, 300.0, True),     # inclusive lower bound >= 0
+    "RBC": (0.0, 10.0, False),     # strictly > 0
+    "PLT": (0.0, 2500.0, True),    # inclusive >= 0
+    "RDW": (5.0, 50.0, True),      # %
+}
+
+
+def _is_bool_like(value: Any) -> bool:
+    """Reject Python bool and NumPy bool_ scalars (which otherwise coerce silently to 0/1)."""
+    if isinstance(value, bool):
+        return True
+    dtype = getattr(value, "dtype", None)
+    return getattr(dtype, "kind", None) == "b"
+
+
+def _coerce_cbc_value(name: str, value: Any, median: float) -> tuple[float, bool]:
+    """Convert any scalar (including numpy floats) safely; impute None/NaN; reject bool, inf, and invalid values."""
+    if value is None:
+        return float(median), True
+    if _is_bool_like(value):
+        raise ValueError(f"Invalid boolean input for {name}: {value!r}")
+    try:
+        x = float(value)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"Invalid non-numeric input for {name}: {value!r}") from exc
+    if math.isnan(x):
+        return float(median), True
+    if not math.isfinite(x):
+        raise ValueError(f"Non-finite input for {name}: {value!r}")
+    lo, hi, inclusive_lo = VALID_BOUNDS[name]
+    if (x < lo if inclusive_lo else x <= lo) or x > hi:
+        raise ValueError(
+            f"{name}={x} is outside physiologically plausible bounds ({lo} to {hi}). "
+            "Check units (WBC x10^9/L, RBC x10^12/L, PLT x10^9/L, RDW-CV %)."
+        )
+    return x, False
+
 
 def _rcs3_basis(x: float, a: float, b: float, c: float) -> float:
     da = max(x - a, 0.0)
@@ -384,61 +447,282 @@ def _rcs3_basis(x: float, a: float, b: float, c: float) -> float:
 
 
 def _expit(eta: float) -> float:
-    eta = max(-25.0, min(25.0, eta))
-    return 1.0 / (1.0 + math.exp(-eta))
+    if not math.isfinite(eta):
+        raise ValueError(f"Non-finite linear predictor: {eta!r}")
+    eta_c = max(-25.0, min(25.0, eta))
+    return 1.0 / (1.0 + math.exp(-eta_c))
 
 
-def predict_cbc4(
-    wbc: float | None,
-    rbc: float | None,
-    plt: float | None,
-    rdw: float | None,
-    endpoint: str = "adverse14",
+def _evaluate_model_spec(
+    spec: dict[str, Any],
+    wbc: Any,
+    rbc: Any,
+    plt: Any,
+    rdw: Any,
+    score: Any = None,
     local_b0: float = 0.0,
     local_b1: float = 1.0,
-) -> dict:
-    """Compute frozen MIMIC-IV analytical linear predictor and (optionally recalibrated) risk.
+) -> dict[str, Any]:
+    for pname, pval in (("local_b0", local_b0), ("local_b1", local_b1)):
+        if _is_bool_like(pval):
+            raise ValueError(f"Invalid boolean recalibration parameter {pname}: {pval!r}")
+        pv = float(pval)
+        if not math.isfinite(pv):
+            raise ValueError(f"Non-finite recalibration parameter {pname}: {pval!r}")
 
-    Units:
-        wbc: x10^9/L   | rbc: x10^12/L   | plt: x10^9/L   | rdw: %
-
-    Note:
-        Evaluates the exact analytical frozen linear predictor directly (equivalent to
-        probability-clipped logit back-transformation across clinical input ranges).
-        The companion browser UI restricts optional local (b0, b1) updating to the
-        externally audited primary 'adverse14' endpoint; this helper accepts optional
-        (local_b0, local_b1) overrides across endpoints for research sensitivity replay.
-    """
-    spec = FROZEN_FORMULAS[endpoint]
     raw_in = {"WBC": wbc, "RBC": rbc, "PLT": plt, "RDW": rdw}
-    vals = {}
-    for k, meta in spec["raw_fields"].items():
-        v = raw_in[k]
-        x = meta["median"] if (v is None or (isinstance(v, float) and math.isnan(v))) else float(v)
+    vals: dict[str, float] = {}
+    imputed: list[str] = []
+
+    if "SCORE" in spec["raw_fields"]:
+        smeta = spec["raw_fields"]["SCORE"]
+        if score is None:
+            raise ValueError(f"Bedside score ({smeta['name']}) is required for joint model evaluation.")
+        if _is_bool_like(score):
+            raise ValueError(f"Invalid boolean score input: {score!r}")
+        try:
+            sx = float(score)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"Invalid non-numeric score input: {score!r}") from exc
+        lo_s, hi_s = smeta["valid_range"]
+        if not math.isfinite(sx) or not sx.is_integer():
+            raise ValueError(f"{smeta['name']}={score!r} must be an integer within [{lo_s}, {hi_s}].")
+        if sx < lo_s or sx > hi_s:
+            raise ValueError(f"{smeta['name']}={int(sx)} outside valid range [{lo_s}, {hi_s}].")
+        vals["SCORE"] = sx
+
+    for k in ("WBC", "RBC", "PLT", "RDW"):
+        meta = spec["raw_fields"][k]
+        x, was_imp = _coerce_cbc_value(k, raw_in[k], meta["median"])
+        if was_imp:
+            imputed.append(k)
         vals[k] = x
-        if spec["template"] == "RCS" and meta["knots"] is not None:
+        if spec["template"] == "RCS" and meta.get("knots") is not None:
             a, b, c = meta["knots"]
             vals[f"{k}_RCS"] = _rcs3_basis(x, a, b, c)
 
-    eta_frozen = spec["intercept"]
+    eta_fixed = float(spec["intercept"])
     for t in spec["terms"]:
-        z = (vals[t["term"]] - t["center"]) / t["scale"]
-        eta_frozen += t["beta"] * z
+        z = (vals[t["term"]] - float(t["center"])) / float(t["scale"])
+        eta_fixed += float(t["beta"]) * z
 
-    p_frozen = _expit(eta_frozen)
-    eta_local = local_b0 + local_b1 * eta_frozen
+    p_fixed = _expit(eta_fixed)
+    eta_local = float(local_b0) + float(local_b1) * eta_fixed
     p_local = _expit(eta_local)
     return {
-        "endpoint": endpoint,
-        "lp_frozen": eta_frozen,
-        "prob_frozen": p_frozen,
+        "endpoint": spec["endpoint"],
+        "score_name": spec.get("score_name"),
+        "imputed_fields": imputed,
+        "lp_fixed": eta_fixed,
+        "prob_fixed": p_fixed,
         "lp_local": eta_local,
         "prob_local": p_local,
+        # Backward-compatible keys
+        "lp_frozen": eta_fixed,
+        "prob_frozen": p_fixed,
     }
 
 
+def predict_cbc4(
+    wbc: Any,
+    rbc: Any,
+    plt: Any,
+    rdw: Any,
+    endpoint: str = "d14_adverse_course",
+    local_b0: float = 0.0,
+    local_b1: float = 1.0,
+) -> dict[str, Any]:
+    """Compute standalone CBC4 linear predictor and (optionally updated) risk.
+
+    Units: wbc (x10^9/L), rbc (x10^12/L), plt (x10^9/L), rdw (%).
+    """
+    if endpoint not in ENDPOINT_ALIASES:
+        raise ValueError(f"Unknown endpoint {endpoint!r}. Valid: {sorted(ENDPOINT_ALIASES)}")
+    spec = STANDALONE_PARAMETERS[ENDPOINT_ALIASES[endpoint]]
+    return _evaluate_model_spec(spec, wbc, rbc, plt, rdw, local_b0=local_b0, local_b1=local_b1)
+
+
+def load_joint_parameters(json_path: str | Path | None = None) -> dict[str, Any]:
+    """Load full-development joint Score + CBC4 parameters from cbc4_joint_model_parameters.json."""
+    path = Path(json_path) if json_path is not None else (HERE / "cbc4_joint_model_parameters.json")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def predict_joint_cbc4(
+    score: Any,
+    wbc: Any,
+    rbc: Any,
+    plt: Any,
+    rdw: Any,
+    model_key: str = "d14_adverse_course__BISAP5",
+    local_b0: float = 0.0,
+    local_b1: float = 1.0,
+    joint_parameters: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Compute joint Score + CBC4 linear predictor and (optionally updated) risk."""
+    params = joint_parameters if joint_parameters is not None else load_joint_parameters()
+    if model_key not in params:
+        raise ValueError(f"Unknown joint model_key {model_key!r}. Valid: {sorted(params)}")
+    return _evaluate_model_spec(params[model_key], wbc, rbc, plt, rdw, score=score, local_b0=local_b0, local_b1=local_b1)
+
+
+def _run_self_test() -> None:
+    ref_standalone = [
+        [
+                "d14_adverse_course",
+                {
+                        "wbc": 9.0,
+                        "rbc": 3.89,
+                        "plt": 209.0,
+                        "rdw": 14.0
+                },
+                -2.0640473026805046,
+                0.11264065642166843
+        ],
+        [
+                "d14_adverse_course",
+                {
+                        "wbc": 16.0,
+                        "rbc": 3.1,
+                        "plt": 110.0,
+                        "rdw": 17.5
+                },
+                0.46216703111525137,
+                0.6135281300835113
+        ],
+        [
+                "d28_mortality",
+                {
+                        "wbc": 9.0,
+                        "rbc": 3.9,
+                        "plt": 209.0,
+                        "rdw": 14.0
+                },
+                -4.127584529735751,
+                0.01586598566652775
+        ],
+        [
+                "inhospital_mortality",
+                {
+                        "wbc": 9.0,
+                        "rbc": 3.9,
+                        "plt": 209.0,
+                        "rdw": 14.0
+                },
+                -4.088981635381667,
+                0.016480142850115485
+        ],
+        [
+                "organ_deterioration_d1_7",
+                {
+                        "wbc": 9.0,
+                        "rbc": 3.9,
+                        "plt": 209.0,
+                        "rdw": 14.0
+                },
+                -3.443507229921606,
+                0.030963078661834825
+        ]
+]
+    ref_joint = [
+        [
+                "d14_adverse_course__BISAP5",
+                {
+                        "score": 2,
+                        "wbc": 14.0,
+                        "rbc": 3.4,
+                        "plt": 130.0,
+                        "rdw": 16.5
+                },
+                -0.3165296763229448,
+                0.4215217243566091
+        ],
+        [
+                "d14_adverse_course__BISAP4",
+                {
+                        "score": 2,
+                        "wbc": 14.0,
+                        "rbc": 3.4,
+                        "plt": 130.0,
+                        "rdw": 16.5
+                },
+                -0.17095905813251583,
+                0.4573640283784761
+        ],
+        [
+                "d28_mortality__BISAP5",
+                {
+                        "score": 2,
+                        "wbc": 14.0,
+                        "rbc": 3.4,
+                        "plt": 130.0,
+                        "rdw": 16.5
+                },
+                -2.0267978063898373,
+                0.11641791063338858
+        ],
+        [
+                "inhospital_mortality__SIRS_RR",
+                {
+                        "score": 2,
+                        "wbc": 14.0,
+                        "rbc": 3.4,
+                        "plt": 130.0,
+                        "rdw": 16.5
+                },
+                -2.051585962564176,
+                0.11389222665157744
+        ],
+        [
+                "organ_deterioration_d1_7__BISAP5",
+                {
+                        "score": 2,
+                        "wbc": 14.0,
+                        "rbc": 3.4,
+                        "plt": 130.0,
+                        "rdw": 16.5
+                },
+                -2.27769826971031,
+                0.09298690004246185
+        ]
+]
+
+    print("Running deterministic standalone & joint reference verification...")
+    for ep, inp, exp_lp, exp_p in ref_standalone:
+        out = predict_cbc4(inp["wbc"], inp["rbc"], inp["plt"], inp["rdw"], endpoint=ep)
+        assert abs(out["lp_fixed"] - exp_lp) < 1e-12 and abs(out["prob_fixed"] - exp_p) < 1e-12
+        print(f"  [PASS] standalone {ep:26s} | LP={out['lp_fixed']:+.6f} | risk={out['prob_fixed']*100:6.2f}%")
+
+    jparams = load_joint_parameters()
+    for jk, inp, exp_lp, exp_p in ref_joint:
+        out = predict_joint_cbc4(inp["score"], inp["wbc"], inp["rbc"], inp["plt"], inp["rdw"], model_key=jk, joint_parameters=jparams)
+        assert abs(out["lp_fixed"] - exp_lp) < 1e-12 and abs(out["prob_fixed"] - exp_p) < 1e-12
+        print(f"  [PASS] joint      {jk:34s} | LP={out['lp_fixed']:+.6f} | risk={out['prob_fixed']*100:6.2f}%")
+
+    # Edge-case regression tests: float('nan'), inf, negative inputs, non-integer/out-of-range scores
+    # Extreme real cohort values (MIMIC-IV PLT=1503.0; CareVue WBC=229.0) must pass cleanly
+    ext_ok = predict_cbc4(229.0, 3.9, 1503.0, 14.0, endpoint="d14_adverse_course")
+    assert math.isfinite(ext_ok["prob_fixed"])
+    nan_out = predict_cbc4(float("nan"), 3.9, 209.0, 14.0, endpoint="d14_adverse_course")
+    assert nan_out["imputed_fields"] == ["WBC"] and math.isfinite(nan_out["prob_fixed"])
+    for bad_call in [
+        lambda: predict_cbc4(math.inf, 3.9, 209.0, 14.0),
+        lambda: predict_cbc4(-1.0, 3.9, 209.0, 14.0),
+        lambda: predict_cbc4(301.0, 3.9, 209.0, 14.0),
+        lambda: predict_cbc4(9.0, 3.9, 2501.0, 14.0),
+        lambda: predict_cbc4(9.0, 0.0, 209.0, 14.0),
+        lambda: predict_cbc4(9.0, 3.9, 209.0, 2.0),
+        lambda: predict_joint_cbc4(1.5, 9.0, 3.9, 209.0, 14.0, model_key="d14_adverse_course__BISAP5", joint_parameters=jparams),
+        lambda: predict_joint_cbc4(6, 9.0, 3.9, 209.0, 14.0, model_key="d14_adverse_course__BISAP5", joint_parameters=jparams),
+        lambda: predict_joint_cbc4(True, 9.0, 3.9, 209.0, 14.0, model_key="d14_adverse_course__BISAP5", joint_parameters=jparams),
+    ]:
+        try:
+            bad_call()
+            raise AssertionError("Expected ValueError for invalid input")
+        except ValueError:
+            pass
+    print("  [PASS] NaN imputation, integer score validation, and non-finite/out-of-bounds guards verified.")
+
+
 if __name__ == "__main__":
-    print("Self-test at MIMIC-IV median admission CBC4 (WBC=9.0, RBC=3.90, PLT=209, RDW=14.0):")
-    for ep in ("adverse14", "death28_allcause", "hospital_death", "Ob_composite2"):
-        out = predict_cbc4(9.0, 3.90, 209.0, 14.0, endpoint=ep)
-        print(f"  {ep:18s} | LP={out['lp_frozen']:+.4f} | Frozen risk={out['prob_frozen']*100:5.2f}%")
+    _run_self_test()
