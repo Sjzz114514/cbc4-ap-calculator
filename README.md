@@ -2,7 +2,7 @@
 
 Open-source research calculator, full-development standalone and joint Score + CBC4 parameters, and Python code for calculating predicted risks accompanying the study:
 
-> **Four Routine Blood Count Measures Improve Prediction of 14-Day Adverse Hospital Course in Acute Pancreatitis Across Five Electronic Health Record Cohorts**
+> **Four Routine Blood Count Measures for Predicting 14-Day Adverse Hospital Course in Acute Pancreatitis Across Five Electronic Health Record Cohorts**
 
 ## Live Interactive Research Calculator
 
